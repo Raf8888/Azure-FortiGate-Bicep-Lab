@@ -1,0 +1,40 @@
+{
+    "location": "northeurope",
+    "resourceGroup": "rg-bicep-lab-site-b",
+    "hub": {
+        "vnetName": "vnet-hub-site-b",
+        "addressPrefix": "10.210.0.0/16",
+        "subnets": {
+            "wan": {
+                "name": "snet-wan",
+                "prefix": "10.210.0.0/24"
+            },
+            "lan": {
+                "name": "snet-lan",
+                "prefix": "10.210.1.0/24"
+            }
+        }
+    },
+    "fortigate": {
+        "vmName": "vm-fgt-site-b",
+        "size": "Standard_F4s_v2",
+        "version": "latest",
+        "adminUsername": "fgtadmin",
+        "adminPassword": "LabNet!2025xY",
+        "publicIpName": "pip-fgt-site-b",
+        "dnsLabelPrefix": "fgt-site-b-lab"
+    },
+    "spoke": {
+        "vnetName": "vnet-spoke-site-b",
+        "addressPrefix": "10.211.0.0/16",
+        "subnet": {
+            "name": "snet-workload",
+            "prefix": "10.211.1.0/24"
+        },
+        "vm": {
+            "name": "vm-spoke-site-b",
+            "size": "Standard_B1s",
+            "adminUsername": "azureuser"
+        }
+    }
+}

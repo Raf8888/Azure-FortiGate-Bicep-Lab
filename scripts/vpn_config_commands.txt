@@ -1,0 +1,55 @@
+config system global
+set admintimeout 480
+end
+config user local
+edit "vpnuser"
+set type password
+set passwd "VpnUser123!"
+next
+end
+config user group
+edit "SSL_VPN_Group"
+set member "vpnuser"
+next
+end
+config firewall address
+edit "SSL_VPN_POOL"
+set type iprange
+set start-ip 10.210.1.1
+set end-ip 10.210.1.10
+next
+end
+config vpn ssl web portal
+edit "tunnel-access"
+set tunnel-mode enable
+set ip-pools "SSL_VPN_POOL"
+set split-tunneling enable
+config split-tunneling-routing-address
+edit "all"
+set subnet 0.0.0.0 0.0.0.0
+next
+end
+next
+end
+config vpn ssl settings
+set servercert "Fortinet_Factory"
+set tunnel-ip-pools "SSL_VPN_POOL"
+set source-interface "port1"
+set source-address "all"
+set default-portal "tunnel-access"
+set port 8443
+end
+config firewall policy
+edit 2
+set name "SSL-VPN-to-LAN"
+set srcintf "ssl.root"
+set dstintf "port2"
+set srcaddr "all"
+set dstaddr "all"
+set groups "SSL_VPN_Group"
+set action accept
+set schedule "always"
+set service "ALL"
+set nat enable
+next
+end

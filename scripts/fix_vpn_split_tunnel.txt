@@ -1,0 +1,15 @@
+config vpn ssl web portal
+    edit "tunnel-access"
+        set split-tunneling enable
+        config split-tunneling-routing-address
+            delete "all"
+            edit "azure-hub"
+                set subnet 10.200.0.0 255.255.0.0
+            next
+            edit "azure-spoke"
+                set subnet 10.201.0.0 255.255.0.0
+            next
+        end
+    next
+end
+exit
